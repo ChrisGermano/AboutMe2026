@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  /* Color */
+  --color-bg:        #fcfcfa;
+  --color-ink:       #16181d;
+  --color-ink-soft:  #4a4d55;
+  --color-hairline:  #e2e1db;
+  --color-accent:    #2f6f62;
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  --step-0:  1rem;
+  --step-1:  1.125rem;
+  --step-2:  1.4rem;
+  --step-3:  2rem;
+  --step-4:  2.75rem;
+
+  /* Layout */
+  --content-width: 640px;
+  --space-unit: 1rem;
+}
+
+/* ==========================================================================
+   Reset (minimal)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+
+img { max-width: 100%; display: block; }
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Skip link: visually hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  padding: 0.6em 1em;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: var(--space-unit);
+  top: var(--space-unit);
+}
+
+/* ==========================================================================
+   Layout — single centered column
+   ========================================================================== */
+.site-header,
+.content,
+.site-footer {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  padding-top: clamp(3rem, 8vh, 5rem);
+  padding-bottom: 2.5rem;
+  text-align: center;
+}
+
+.site-header__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.9rem;
+}
+
+.site-header__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(var(--step-3), 6vw, var(--step-4));
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.site-header__tagline {
+  margin-top: 0.85rem;
+  color: var(--color-ink-soft);
+  font-size: var(--step-1);
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+.content {
+  padding-block: 1rem 3rem;
+}
+
+.section {
+  padding-block: 2.75rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.section:first-child {
+  border-top: none;
+}
+
+.section__heading {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+.section__body p {
+  color: var(--color-ink);
+}
+
+.section__body p + p {
+  margin-top: 1em;
+}
+
+/* ==========================================================================
+   Skills
+   ========================================================================== */
+.skill-group + .skill-group {
+  margin-top: 1.5rem;
+}
+
+.skill-group__label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--step-0);
+  margin-bottom: 0.35rem;
+}
+
+.skill-group__list {
+  color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   Work history — timeline
+   ========================================================================== */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline__item {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.timeline__item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.timeline__role {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--step-1);
+}
+
+.timeline__org {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.timeline__desc {
+  margin-top: 0.6rem;
+  color: var(--color-ink-soft);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  padding-block: 2.5rem clamp(3rem, 8vh, 5rem);
+  text-align: center;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.site-footer__links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.site-footer__meta {
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 480px) {
+  .site-footer__links {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
